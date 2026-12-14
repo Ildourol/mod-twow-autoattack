@@ -14,3 +14,7 @@ Starts adaptive melee and ranged combat with the stock Attack action. It switche
 Use `.aaf status`, `.aaf ranged on|off`, and `.aaf melee on|off`. The optional `client-addon/TwowAutoAttack` provides a movable attack button when copied into the client’s `Interface/AddOns` directory.
 
 The character SQL stores individual combat preferences. Based on Auto-Attack-Forever-wotlk by CWO4PapaBear. See the [license](LICENSE) and [third-party notices](THIRD_PARTY_NOTICES.md).
+
+## Database Setup (VMaNGOS)
+
+`Database.AutoUpdate.Enabled = 1` in `mangosd.conf` does **not** auto-import this module's SQL files. Import all files under `data/sql/character/` into your `characters` database manually before starting `mangosd`.
