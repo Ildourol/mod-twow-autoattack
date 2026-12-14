@@ -940,7 +940,7 @@ public:
             uint32 skippedSpellId = 0;
             packet >> skippedSpellId;
             SpellCastTargets targets;
-            packet >> targets.ReadForCaster(player);
+            targets.read(packet);
             Unit* target = targets.getUnitTarget();
             if (!ValidTarget(player, target))
                 return true;
@@ -1252,7 +1252,7 @@ public:
                 if (info && (info->IsAutoRepeatRangedSpell() || player->IsAttackReady(RANGED_ATTACK)) &&
                     !player->HasSpellCooldown(info->Id) &&
                     !player->HasSpellCategoryCooldown(info->Category) &&
-                    !player->GetGlobalCooldownMgr().HasGlobalCooldown(info))
+                    !player->HasGCD(info))
                 {
                     SpellCastResult const geometry = CheckShotGeometry(player, target, info);
                     if (geometry != SPELL_CAST_OK)
