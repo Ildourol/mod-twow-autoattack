@@ -14,6 +14,7 @@
 #include "ScriptObjects.h"
 #include "Spell.h"
 #include "SpellMgr.h"
+#include "Spells/Spell.h"
 #include "WorldPacket.h"
 #include "WorldSession.h"
 
@@ -485,7 +486,7 @@ SpellCastResult CheckShotGeometry(Player* player, Unit* target, SpellEntry const
         return SPELL_FAILED_TOO_CLOSE;
     if ((info->Custom & SPELL_CUSTOM_FACE_TARGET) && !player->IsFacingTarget(target))
         return SPELL_FAILED_UNIT_NOT_INFRONT;
-    if (!(info->AttributesEx2 & SPELL_ATTR_EX2_IGNORE_LOS) && !player->IsWithinLOSInMap(target))
+    if (!(info->AttributesEx2 & SPELL_ATTR_EX2_IGNORE_LINE_OF_SIGHT) && !player->IsWithinLOSInMap(target))
         return SPELL_FAILED_LINE_OF_SIGHT;
     return SPELL_CAST_OK;
 }
